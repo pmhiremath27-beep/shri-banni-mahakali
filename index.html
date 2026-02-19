@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shri Banni Mahakali Devi Devasthanam | Sirgapur</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .temple-gold { color: #D4AF37; }
+        .temple-bg { background-color: #800000; }
+        .gold-border { border: 2px solid #D4AF37; }
+        .gradient-overlay { background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.8)); }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-orange-50 font-serif text-gray-800">
+
+    <div class="temple-bg text-white text-xs md:text-sm py-2 px-6 flex justify-between items-center border-b border-yellow-600">
+        <div>Language: English | ಕನ್ನಡ | हिंदी</div>
+        <div class="flex items-center space-x-4">
+            <span class="hidden md:inline"><i class="fas fa-phone"></i> +91 7483978399</span>
+            <button onclick="toggleLogin()" class="bg-yellow-600 px-3 py-1 rounded font-bold hover:bg-yellow-500 transition">Sign In</button>
+        </div>
+    </div>
+
+    <nav class="bg-white shadow-lg p-4 flex justify-between items-center sticky top-0 z-50">
+        <div class="flex items-center space-x-3">
+            <div class="h-10 w-10 bg-red-700 rounded-full flex items-center justify-center text-white font-bold">ॐ</div>
+            <div>
+                <div class="text-lg md:text-xl font-bold temple-gold leading-none">SHRI BANNI MAHAKALI DEVI</div>
+                <div class="text-[10px] font-bold text-red-800 tracking-widest uppercase">Devasthanam - Sirgapur</div>
+            </div>
+        </div>
+        
+        <ul class="hidden lg:flex space-x-8 font-semibold text-gray-700 uppercase text-sm">
+            <li><a href="#about" class="hover:text-red-700">About</a></li>
+            <li><a href="#sevas" class="hover:text-red-700">Sevas</a></li>
+            <li><a href="#timings" class="hover:text-red-700">Timings</a></li>
+            <li><a href="#contact" class="hover:text-red-700 text-red-700 font-bold">Donate</a></li>
+        </ul>
+
+        <button onclick="toggleMobileMenu()" class="lg:hidden text-red-700 text-2xl">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <div id="mobile-menu" class="hidden fixed inset-0 bg-white z-[60] flex flex-col items-center justify-center space-y-8 text-2xl font-bold">
+        <button onclick="toggleMobileMenu()" class="absolute top-5 right-5 text-red-700 text-3xl">✕</button>
+        <a href="#about" onclick="toggleMobileMenu()">About Temple</a>
+        <a href="#sevas" onclick="toggleMobileMenu()">Sevas & Booking</a>
+        <a href="#timings" onclick="toggleMobileMenu()">Temple Timings</a>
+        <a href="#contact" onclick="toggleMobileMenu()">Contact & Support</a>
+    </div>
+
+    <div class="relative h-[450px] bg-black overflow-hidden">
+        <img src="C:\Users\Panchu\OneDrive\Pictures\DEVI\IMG-20260114-WA0005.jpeg" alt="Main Temple Deity" class="absolute w-full h-full object-cover opacity-60">
+        <div class="absolute inset-0 gradient-overlay"></div>
+        <div class="relative h-full flex flex-col items-center justify-center text-center text-white px-4">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4"> ಶ್ರೀ ಬನ್ನಿ ಮಹಾಂಕಾಳಿ ದೇವಸ್ಥಾನ ಸಿರಗಾಪುರ ಕ್ರಾಸ್ </h1>
+            <p class="text-lg md:text-xl mb-8">Official Portal for Seva and Darshan Bookings</p>
+            <div class="flex space-x-4">
+                <a href="#sevas" class="bg-red-700 hover:bg-red-800 text-white px-8 py-3 rounded font-bold transition">Book Seva</a>
+                <a href="#contact" class="bg-white text-red-800 px-8 py-3 rounded font-bold hover:bg-orange-100 transition">E-Hundi</a>
+            </div>
+        </div>
+    </div>
+
+    <section id="sevas" class="py-16 container mx-auto px-4">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-bold temple-gold uppercase tracking-widest">Available Sevas</h2>
+            <div class="h-1 w-20 bg-red-700 mx-auto mt-2"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-red-700">
+                <h3 class="text-xl font-bold text-red-800">Kumkumarchana</h3>
+                <p class="text-gray-600 text-sm my-3">Offering sacred vermilion to the Devi for prosperity.</p>
+                <div class="flex justify-between items-center mt-4 border-t pt-4">
+                    <span class="text-xl font-bold">₹ 101</span>
+                    <button onclick="openBooking('Kumkumarchana', 101)" class="bg-yellow-600 text-white px-4 py-2 rounded text-sm font-bold">Book Now</button>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-red-700">
+                <h3 class="text-xl font-bold text-red-800">Panchamrut Abhisheka</h3>
+                <p class="text-gray-600 text-sm my-3">Ritual bathing of the deity with 5 sacred elements.</p>
+                <div class="flex justify-between items-center mt-4 border-t pt-4">
+                    <span class="text-xl font-bold">₹ 501</span>
+                    <button onclick="openBooking('Panchamrut Abhisheka', 501)" class="bg-yellow-600 text-white px-4 py-2 rounded text-sm font-bold">Book Now</button>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-red-700">
+                <h3 class="text-xl font-bold text-red-800">Maha Naivedya</h3>
+                <p class="text-gray-600 text-sm my-3">Grand food offering performed in the name of the devotee.</p>
+                <div class="flex justify-between items-center mt-4 border-t pt-4">
+                    <span class="text-xl font-bold">₹ 1001</span>
+                    <button onclick="openBooking('Maha Naivedya', 1101)" class="bg-yellow-600 text-white px-4 py-2 rounded text-sm font-bold">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="timings" class="bg-red-50 py-12">
+        <div class="max-w-xl mx-auto bg-white p-8 rounded-xl shadow-md gold-border">
+            <h3 class="text-2xl font-bold text-center text-red-800 mb-6"><i class="fas fa-clock mr-2"></i>Temple Timings</h3>
+            <div class="space-y-4">
+                <div class="flex justify-between border-b pb-2"><span>Morning Opening</span><span class="font-bold">5:00 AM</span></div>
+                <div class="flex justify-between border-b pb-2"><span>Abhisheka Kaala</span><span class="font-bold">6:00 AM - 8:00 AM</span></div>
+                <div class="flex justify-between border-b pb-2"><span>Maha Mangalarathi</span><span class="font-bold">8:30 PM</span></div>
+                <div class="flex justify-between border-b pb-2"><span>Evening Opening</span><span class="font-bold">5:30 PM</span></div>
+                <div class="flex justify-between"><span>Night Closing</span><span class="font-bold">9:00 PM</span></div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="temple-bg text-white pt-16 pb-8">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div>
+                <h4 class="text-xl font-bold mb-4 temple-gold">Devasthanam Office</h4>
+                <p class="text-sm leading-loose">
+                    Sirgapur Cross, Kalaburagi Road,<br>
+                    Karnataka, India - 585104<br>
+                    <strong>Phone:</strong> +91 7483978399<br>
+                    <strong>Email:</strong> support@bannimahakalidevi.org
+                </p>
+            </div>
+            
+            <div class="bg-white text-black p-6 rounded-lg">
+                <h4 class="font-bold text-red-800 mb-4">Contact Temple Trust</h4>
+                <form action="https://formspree.io/f/your-id" method="POST" class="space-y-3">
+                    <input type="text" name="name" placeholder="Name" class="w-full border p-2 rounded text-sm outline-none" required>
+                    <textarea name="message" placeholder="Query" class="w-full border p-2 rounded text-sm outline-none" rows="3"></textarea>
+                    <button type="submit" class="w-full bg-red-700 text-white py-2 rounded font-bold text-sm">Send Message</button>
+                </form>
+            </div>
+
+            <div>
+                <h4 class="text-xl font-bold mb-4 temple-gold">Important Links</h4>
+                <ul class="text-sm space-y-2">
+                    <li><a href="#" class="hover:text-yellow-500">Accommodation Rules</a></li>
+                    <li><a href="#" class="hover:text-yellow-500">Seva Guidelines</a></li>
+                    <li><a href="#" class="hover:text-yellow-500">Temple History</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="text-center text-xs mt-10 text-gray-400">&copy; 2026 Shri Banni Mahakali Devi Devasthanam. Developed by Engineering Student Project.</p>
+    </footer>
+
+    <div id="login-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 z-[100] flex items-center justify-center px-4">
+        <div class="bg-white rounded-xl max-w-sm w-full p-8 relative">
+            <button onclick="toggleLogin()" class="absolute top-4 right-4 text-gray-400">✕</button>
+            <h3 class="text-2xl font-bold text-red-800 text-center mb-6">Devotee Login</h3>
+            <input type="tel" placeholder="Mobile Number" class="w-full border-2 p-3 rounded mb-4 outline-none focus:border-red-700">
+            <button class="w-full bg-red-700 text-white py-3 rounded font-bold">Get OTP</button>
+        </div>
+    </div>
+
+    <div id="booking-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 z-[100] flex items-center justify-center px-4">
+        <div class="bg-white rounded-xl max-w-md w-full p-6 relative">
+            <button onclick="closeBooking()" class="absolute top-4 right-4 text-gray-400 text-xl">✕</button>
+            <h3 id="modal-title" class="text-2xl font-bold text-red-800 mb-6">Seva Details</h3>
+            <form class="space-y-4">
+                <input type="text" placeholder="Kartha's Name (Devotee)" class="w-full border p-2 rounded" required>
+                <div class="grid grid-cols-2 gap-4">
+                    <input type="text" placeholder="Gothra" class="w-full border p-2 rounded">
+                    <input type="text" placeholder="Nakshatra" class="w-full border p-2 rounded">
+                </div>
+                <input type="date" class="w-full border p-2 rounded" required>
+                <button type="submit" class="w-full bg-red-700 text-white py-3 rounded font-bold uppercase tracking-wider">Proceed to Payment</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function toggleLogin() {
+            document.getElementById('login-modal').classList.toggle('hidden');
+        }
+
+        function openBooking(sevaName, price) {
+            document.getElementById('modal-title').innerText = `Booking: ${sevaName} (₹${price})`;
+            document.getElementById('booking-modal').classList.remove('hidden');
+        }
+
+        function closeBooking() {
+            document.getElementById('booking-modal').classList.add('hidden');
+        }
+
+        // Close modals if clicking outside
+        window.onclick = function(event) {
+            const lModal = document.getElementById('login-modal');
+            const bModal = document.getElementById('booking-modal');
+            if (event.target == lModal) lModal.classList.add('hidden');
+            if (event.target == bModal) bModal.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
